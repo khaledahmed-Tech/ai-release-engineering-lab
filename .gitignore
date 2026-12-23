@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+fresh.jsonl
+.DS_Store

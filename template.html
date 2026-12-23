@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Would you release this patch? · Curiosity Space</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4ec;color:#142f40;font:16px/1.5 Arial, sans-serif,sans-serif}main{max-width:880px;margin:auto;padding:26px 24px}
+header,footer,.line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header,footer{border-bottom:1px solid #c8c5b9;padding-bottom:16px}
+small,header{font:bold 12px/1.5 Arial, sans-serif;text-transform:uppercase;letter-spacing:1.4px;color:#0b615b}
+h1,h2,p{margin:0 0 14px}h1,h2{font:normal clamp(32px,5vw,54px)/1.08 Georgia,serif;letter-spacing:-1px}h1{margin-top:22px}h2{font-size:30px;margin-top:8px}
+section{margin:22px 0;padding:24px;border-radius:12px;background:#fffefa;border:1px solid #ddd9cc}
+.lead{max-width:68ch}.stat{display:flex;justify-content:space-between;align-items:center;gap:14px;border-top:1px solid #dedbd2;padding:10px 0}
+.stat strong{white-space:nowrap;color:#075f56}.note{color:#475d69;font-size:15px}
+button,select{padding:12px 16px;min-height:46px;border-radius:7px;background:#0a605b;color:white;border:1px solid #0a605b;font:600 16px Arial, sans-serif;cursor:pointer}
+button.alt,select{color:#0b5753;background:#fffefa}button:hover{box-shadow:0 0 0 2px #78a9a5}
+:focus-visible{outline:3px solid #b97619;outline-offset:3px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.actions button{flex:auto}
+#review{scroll-margin-top:20px}.log{background:#132e40;color:#faf8f1;border-radius:9px;padding:18px;margin:16px 0}
+.log small{color:#ecd197}code{font:15px/1.6 ui-monospace,monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+.log code{display:block;margin:4px 0 12px}mark{background:#ffdf9e;color:#142f40;border-radius:2px}
+#cells{display:grid;grid-template-columns:repeat(16,1fr);gap:5px;margin:14px 0}
+#cells span{min-height:30px;display:grid;place-items:center;border-radius:3px;background:#f5e6cf;color:#723c0e;font-weight:bold}
+#cells .same{background:#8f411e;color:#fff}#cells .fixed{background:#086058;color:#fff}
+.callout{padding:14px 16px;border-left:3px solid #b57629;background:#faf0de;margin:16px 0}
+details{padding:12px 0}summary{font-weight:600;color:#105e58;cursor:pointer}details p{margin-top:10px}
+footer{border-top:1px solid #c8c5b9;border-bottom:none;padding:16px 0;color:#435765;font-size:14px}
+a{color:#075d57}select{max-width:100%}button[aria-pressed=true]{background:#112e40}button[disabled]{opacity:.55;cursor:default}
+@media(max-width:570px){main{padding:16px 14px}section{padding:16px}header{font-size:11px}#cells{grid-template-columns:repeat(8,1fr)}.actions button{width:100%}.line select{width:100%}h2{font-size:26px}.log{padding:12px}}
+#stock{background:#e7efe9;border-color:#b3cbc0}
+#stock .stat{border-color:#b2c7bf}#stock .stat strong{white-space:normal;text-align:right}
+#stock select{background:white}#stock h2{font-size:27px}
+#meaning{margin:14px 0 0}#review:focus{outline:none}#review:focus-visible h2:first-of-type{text-decoration:underline;text-decoration-color:#be9863;text-underline-offset:5px}
+#cells span{min-width:0}#cells .current{outline:2px solid #142f40;outline-offset:1px}
+@media(max-width:420px){section{margin:15px 0;padding:13px}.log{margin:10px 0;padding:12px}h2{font-size:24px}.stat{font-size:15px}code{font-size:14px}header{letter-spacing:1px}.actions{gap:8px}}
+.actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr))}
+footer a{padding-block:8px}#stock .line{margin-bottom:12px}
+@media(max-width:570px){.actions,footer,.line{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.stat strong{padding-left:7px}.stat{gap:0}footer{gap:0}}
+</style></head>
+<body><main>
+<header><span>Curiosity Space</span><span>Release review &nbsp; / &nbsp; 02</span></header>
+<h1>Would you release this patch?</h1>
+<p class="lead">Your team is replacing Requests with HTTPX. A page number can change. The customer’s region must stay the same.</p>
+<section><small>01 &nbsp; The evidence so far</small><h2>32 clients passed the original checks.</h2>
+<p>The migration preserved the returned values, outgoing requests and writes across 168 checks.</p>
+<div class="stat"><span>Original clients</span><strong>24 / 24 matched</strong></div>
+<div class="stat"><span>Additional list cases</span><strong>8 / 8 matched</strong></div>
+<p class="note">One input was missing. What if the URL already contains a region?</p>
+<div class="log"><small>Spot check · get-01</small><code>Starting URL    /jump?region=west
+Added input     page=2</code><small>Both versions returned</small><code>Success · /done · identical body</code></div>
+<p>Would you approve automatic migration on this evidence?</p>
+<div class="actions"><button id="ship">Release</button><button class="alt" id="hold">Hold for review</button></div>
+<noscript>The recorded first request lost region=west. All 32 clients lost the region, although 20 returned the same result. Hold automatic migration. Enable JavaScript to explore the traces.</noscript></section>
+<div id="review" role="region" aria-labelledby="headline" hidden tabindex="-1">
+<section><small>02 &nbsp; Inspect the request</small><h2 id="headline"></h2><p id="decision"></p>
+<div class="line"><label for="client">Recorded client</label><select id="client"></select></div>
+<div id="live" aria-live="polite" aria-atomic="true">
+<div class="log"><small>Original first request</small><code id="before"></code><small id="candidate"></small><code id="after"></code><small>Returned result</small><code id="result"></code></div>
+<p id="explain"></p></div>
+<div class="actions"><button id="toggle" aria-pressed="false">Show the recorded repair</button></div>
+<details><summary>Inspect both returned values</summary><p class="note">Success flag, final URL and response body</p><code id="answers"></code></details>
+</section>
+<section><small>03 &nbsp; Check all 32 clients</small><h2 id="totals"></h2>
+<div id="cells" aria-hidden="true"></div><p id="legend"></p>
+<p class="note">The outlined square is the selected client. Each square represents one client in this synthetic challenge. This sample cannot tell us how often this happens in production.</p>
+<div class="callout"><strong>Decision · Hold automatic migration</strong><p id="limit"></p></div>
+</section>
+<section id="stock"><small>Another example &nbsp; / &nbsp; Inventory</small><h2>Five identical replies. What got reserved?</h2>
+<p>The order calls for two units at the west warehouse. Every version says “accepted.” Compare the actual reservations.</p>
+<div class="line"><label for="case">Client change</label><select id="case"><option value="duplicate">Submit twice</option><option value="quantity">Send a different quantity</option><option value="default-site">Omit the warehouse</option><option value="reordered">Reverse the query order</option><option value="unchanged">Keep the original request</option></select></div>
+<div aria-live="polite" aria-atomic="true">
+<div class="stat">Expected<strong>West · 2 units</strong></div>
+<div class="stat">Recorded<strong id="recorded"></strong></div>
+<div class="stat">Trace checker<strong id="flag"></strong></div>
+<p id="meaning"></p></div></section>
+<button class="alt" id="reset">Start again</button></div>
+<details><summary>What this replay measures</summary>
+<p>These are recorded observations from a synthetic migration study using Requests 2.32.3 and HTTPX 0.28.1. The list-aware conversion used a deterministic rule. No AI model makes a decision here. The 32 clients come from one generator.</p>
+<p>The replay compares the same client before and after migration. The initial 24 and eight clients are separate groups. The URL challenge reuses those clients with a new starting condition. The repair combines disjoint query keys. Returns, ordered requests and writes must all agree for a recorded match.</p>
+<p>The warehouse example is a separate synthetic client test of the checker. The migration still lacks external replication and rollback evidence. The five inventory examples come from a separate local HTTP service. Your choice stays on this page. No requests are sent by the exercise.</p></details>
+<footer><span>Khaled Ahmed · Recorded experiment</span><a href="https://khaledahmed.tech/perspectives/the-test-that-approved-every-bad-patch/">Read the study</a></footer></main>
+<script>
+const data=__TRACES__;
+const inventory=__LEDGER__;
+const el=id=>document.getElementById(id);
+const put=(id,t)=>el(id).textContent=t;
+let fixed=false;
+data.forEach((r,i)=>el('client').add(new Option(r.id,i)));
+function format(id,q){
+ const node=el(id),key='region=west',at=q.indexOf(key);
+ node.textContent=at<0?q:q.slice(0,at);
+ if(at>=0){const mark=document.createElement('mark');mark.textContent=key;node.append(mark,q.slice(at+key.length))}
+}
+function draw(){
+ const row=data[Number(el('client').value)],arm=fixed?'merged':'reviewed',x=row[arm];
+ format('before',row.legacy.request);format('after',x.request);
+ put('candidate',fixed?'Repaired first request':'Migrated first request');
+ put('result',x.same?'Same success flag, URL and body':'Final URL changed');
+ put('answers','Original\n'+JSON.stringify(row.legacy.answer)+'\n\n'+(fixed?'Repair':'Migration')+'\n'+JSON.stringify(x.answer));
+ put('explain',fixed?'The repair kept the region while adding the page number. The recorded requests, writes and return value match for this client.':x.same?'The first request lost the region. The redirect ended at the same URL and the service returned the same content, hiding the change.':'The first request lost the region. This client also returned a different final URL, so a return check would catch it.');
+ put('toggle',fixed?'Return to the original migration':'Show the recorded repair');
+ el('toggle').setAttribute('aria-pressed',String(fixed));
+ const matches=data.filter(d=>d[arm].match).length,hidden=data.filter(d=>!d[arm].match&&d[arm].same).length;
+ put('totals',fixed?matches+' of 32 matched after repair':hidden+' clients returned the same result');
+ const s=el('cells');s.textContent='';
+ data.forEach(d=>{const b=document.createElement('span');b.className=d[arm].match?'fixed':d[arm].same?'same':'';if(d.id===row.id)b.className+=' current';b.textContent=d[arm].match?'✓':d[arm].same?'=':'≠';s.append(b)});
+ put('legend',fixed?'✓ All 32 recorded comparisons matched for the inputs tested.':'All 32 lost the region. The 20 marked = returned the same result. The 12 marked ≠ also changed the returned URL.');
+ put('limit',fixed?'The repair covers distinct query keys. We still need a rule for conflicting keys and evidence for signed URLs and encoding differences.':'The tested migration dropped a required field. Check the outgoing request before trusting the result. Compare the repair above.');
+}
+function stock(){
+ const row=inventory.find(x=>x.id===el('case').value);
+ const totals=row.writes.map(([where,body])=>where[0].toUpperCase()+where.slice(1)+' · '+body.split('units=')[1]+' units');
+ put('recorded',totals.join(' + '));put('flag',row.changes.length?'Review difference':'Matched');
+ put('meaning',{'duplicate':'A single acknowledgement masks two reservations. The warehouse recorded four units in total.','quantity':'The location stayed correct, but the recorded quantity changed.','default-site':'Without a site, the service defaulted to east. The order went to the wrong warehouse.','reordered':'The query order changed. This service treats the two orders as equivalent. A reviewer can clear this flag after checking the contract.','unchanged':'The request and reservation both match the control. That conclusion applies only to this case.'}[row.id]);
+}
+el('case').onchange=stock;
+function choose(ship){
+ el('case').value='duplicate';stock();
+ fixed=false;el('client').value='0';el('review').hidden=false;
+ put('headline',ship?'A release would lose the region.':'A region vanished from the request.');
+ put('decision',ship?'The success signal was accurate for the final response. It left out what the client sent first.':'The missing test is a starting URL with an existing query. Look at the first request before the redirect.');
+ draw();el('review').focus();if(el('review').scrollIntoView)el('review').scrollIntoView();
+}
+el('ship').onclick=()=>choose(true);el('hold').onclick=()=>choose(false);
+el('client').onchange=draw;el('toggle').onclick=()=>{fixed=!fixed;draw()};
+el('reset').onclick=()=>{el('review').hidden=true;el('ship').focus()};
+</script></body></html>
